@@ -1,0 +1,545 @@
+/*
+Theme Name: VPDL PMC
+Version: 1.0.0
+Text Domain: vpdl-pmc
+*/
+
+:root {
+	--vpdl-red: #D91B24;
+	--vpdl-red-dark: #B5141C;
+	--vpdl-purple: #65529B;
+	--vpdl-blue: #5485C4;
+	--vpdl-ink: #111111;
+	--vpdl-slate: #0F172A;
+	--vpdl-muted: #64748B;
+	--vpdl-border: #E2E8F0;
+	--vpdl-bg: #F6F8FB;
+	--vpdl-surface: #FFFFFF;
+	--vpdl-radius: 14px;
+	--vpdl-transition: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html, body {
+	overflow-x: hidden;
+	width: 100%;
+}
+
+body {
+	font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	color: var(--vpdl-ink);
+	background: var(--vpdl-bg);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	transition: all 0.2s var(--vpdl-transition);
+}
+
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+button {
+	font: inherit;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.pmc-wrap {
+	width: min(100% - 32px, 1220px);
+	margin-inline: auto;
+}
+
+/* Topbar & Header */
+.pmc-topbar {
+	background: var(--vpdl-slate);
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 12px;
+	padding: 8px 0;
+	border-bottom: 2px solid var(--vpdl-red);
+}
+
+.pmc-topbar-inner,
+.pmc-nav-inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px 16px;
+	flex-wrap: wrap;
+}
+
+.pmc-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: rgba(255, 255, 255, 0.96);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--vpdl-border);
+	padding: 12px 0;
+}
+
+.pmc-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.pmc-brand img {
+	height: 38px;
+	width: auto;
+	object-fit: contain;
+}
+
+.pmc-brand-tag {
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--vpdl-slate);
+	background: #F1F5F9;
+	border: 1px solid var(--vpdl-border);
+	padding: 3px 9px;
+	border-radius: 6px;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+}
+
+.pmc-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+/* Buttons */
+.pmc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 11px 20px;
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 13px;
+	border: 1px solid transparent;
+	white-space: nowrap;
+	min-height: 44px;
+}
+
+.pmc-btn-primary {
+	background: var(--vpdl-red);
+	color: #FFFFFF;
+}
+
+.pmc-btn-primary:hover {
+	background: var(--vpdl-red-dark);
+	transform: translateY(-1px);
+}
+
+.pmc-btn-dark {
+	background: var(--vpdl-slate);
+	color: #FFFFFF;
+}
+
+.pmc-btn-dark:hover {
+	background: #1E293B;
+	transform: translateY(-1px);
+}
+
+.pmc-btn-ghost {
+	background: #FFFFFF;
+	color: var(--vpdl-ink);
+	border-color: var(--vpdl-border);
+}
+
+.pmc-btn-ghost:hover {
+	border-color: var(--vpdl-slate);
+	color: var(--vpdl-red);
+}
+
+/* Section 1: Executive Hero & KPI Ribbon (Plain Solid Color) */
+.pmc-hero {
+	background: #FFFFFF;
+	border-bottom: 1px solid var(--vpdl-border);
+	padding: 58px 0 48px;
+}
+
+.pmc-hero-grid {
+	display: grid;
+	grid-template-columns: 1.2fr 0.8fr;
+	gap: 40px;
+	align-items: center;
+}
+
+.pmc-kicker {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--vpdl-purple);
+	background: rgba(101, 82, 155, 0.1);
+	border: 1px solid rgba(101, 82, 155, 0.25);
+	padding: 4px 12px;
+	border-radius: 6px;
+	margin-bottom: 14px;
+}
+
+.pmc-kicker-light {
+	background: rgba(255, 255, 255, 0.12);
+	color: #FFFFFF;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+
+.pmc-hero h1 {
+	font-size: clamp(28px, 4.2vw, 48px);
+	font-weight: 800;
+	line-height: 1.14;
+	letter-spacing: -0.02em;
+	margin-bottom: 14px;
+}
+
+.pmc-hero h1 span {
+	color: var(--vpdl-purple);
+}
+
+.pmc-lead {
+	color: var(--vpdl-muted);
+	font-size: clamp(14.5px, 1.5vw, 16px);
+	max-width: 560px;
+	margin-bottom: 26px;
+}
+
+.pmc-hero-media {
+	border-radius: 16px;
+	overflow: hidden;
+	border: 1px solid var(--vpdl-border);
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.pmc-hero-media img {
+	height: 360px;
+	object-fit: cover;
+}
+
+.pmc-kpi-ribbon {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin-top: 38px;
+}
+
+.pmc-kpi-card {
+	background: var(--vpdl-bg);
+	border: 1px solid var(--vpdl-border);
+	border-left: 3px solid var(--vpdl-blue);
+	border-radius: 10px;
+	padding: 18px 20px;
+}
+
+.pmc-kpi-card strong {
+	display: block;
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--vpdl-ink);
+}
+
+.pmc-kpi-card small {
+	font-size: 12px;
+	color: var(--vpdl-muted);
+}
+
+/* Section 2: RIBA Timeline, Scope & Hold-Point Audits */
+.pmc-section {
+	padding: 68px 0;
+}
+
+.pmc-section-head {
+	text-align: center;
+	max-width: 680px;
+	margin: 0 auto 36px;
+}
+
+.pmc-section-head h2 {
+	font-size: clamp(24px, 3.2vw, 36px);
+	font-weight: 800;
+	line-height: 1.2;
+	margin-bottom: 8px;
+}
+
+.pmc-section-head p {
+	color: var(--vpdl-muted);
+	font-size: 15px;
+}
+
+.pmc-scope-tabs {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-bottom: 36px;
+}
+
+.pmc-scope-btn {
+	padding: 10px 18px;
+	border-radius: 999px;
+	border: 1px solid var(--vpdl-border);
+	background: #FFFFFF;
+	font-weight: 700;
+	font-size: 13px;
+	color: var(--vpdl-ink);
+	min-height: 44px;
+	transition: all 0.2s var(--vpdl-transition);
+}
+
+.pmc-scope-btn.is-active,
+.pmc-scope-btn:hover {
+	background: var(--vpdl-slate);
+	color: #FFFFFF;
+	border-color: var(--vpdl-slate);
+}
+
+.pmc-riba-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin-bottom: 44px;
+}
+
+.pmc-riba-card {
+	background: #FFFFFF;
+	border: 1px solid var(--vpdl-border);
+	border-top: 3px solid var(--vpdl-purple);
+	border-radius: var(--vpdl-radius);
+	padding: 22px 20px;
+}
+
+.pmc-riba-card small {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--vpdl-red);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: 8px;
+}
+
+.pmc-riba-card h3 {
+	font-size: 17px;
+	font-weight: 800;
+	margin-bottom: 6px;
+}
+
+.pmc-riba-card p {
+	font-size: 13.5px;
+	color: var(--vpdl-muted);
+}
+
+/* Audit Grid */
+.pmc-audit-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 22px;
+}
+
+.pmc-audit-card {
+	background: #FFFFFF;
+	border: 1px solid var(--vpdl-border);
+	border-radius: var(--vpdl-radius);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.pmc-audit-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.pmc-audit-card img {
+	height: 230px;
+	object-fit: cover;
+}
+
+.pmc-audit-body {
+	padding: 22px;
+}
+
+.pmc-audit-body small {
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--vpdl-blue);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.pmc-audit-body h4 {
+	font-size: 18px;
+	font-weight: 800;
+	margin: 4px 0 6px;
+}
+
+.pmc-audit-body p {
+	font-size: 13.5px;
+	color: var(--vpdl-muted);
+}
+
+/* Section 3: Pulse Customer Band (Plain Solid Color) */
+.pmc-cta-section {
+	padding: 0 0 72px;
+}
+
+.pmc-cta-band {
+	background: var(--vpdl-slate);
+	color: #FFFFFF;
+	border-radius: 16px;
+	padding: 36px 32px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	flex-wrap: wrap;
+	border-left: 5px solid var(--vpdl-red);
+}
+
+.pmc-cta-band h2 {
+	font-size: clamp(22px, 2.8vw, 30px);
+	font-weight: 800;
+	line-height: 1.2;
+	margin: 8px 0;
+}
+
+.pmc-cta-band p {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 14px;
+	max-width: 580px;
+}
+
+/* Footer */
+.pmc-footer {
+	background: var(--vpdl-slate);
+	color: rgba(255, 255, 255, 0.72);
+	padding: 28px 0;
+	font-size: 13px;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pmc-footer-links {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.pmc-footer-links a:hover {
+	color: #FFFFFF;
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+	.pmc-hero-grid,
+	.pmc-audit-grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+	.pmc-kpi-ribbon,
+	.pmc-riba-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.pmc-cta-band {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+	.pmc-wrap {
+		width: calc(100% - 24px);
+	}
+	.pmc-topbar {
+		text-align: center;
+	}
+	.pmc-topbar-inner {
+		justify-content: center;
+		flex-direction: column;
+		gap: 6px;
+		text-align: center;
+	}
+	.pmc-nav-inner {
+		justify-content: center;
+		flex-direction: column;
+		gap: 12px;
+	}
+	.pmc-brand img {
+		height: 34px;
+	}
+	.pmc-header .pmc-actions {
+		width: 100%;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+	.pmc-header .pmc-btn-primary {
+		grid-column: span 2;
+	}
+	.pmc-hero {
+		padding: 44px 0 36px;
+	}
+	.pmc-hero .pmc-actions,
+	.pmc-cta-band .pmc-actions {
+		width: 100%;
+		flex-direction: column;
+	}
+	.pmc-hero .pmc-btn,
+	.pmc-cta-band .pmc-btn {
+		width: 100%;
+	}
+	.pmc-hero-media img {
+		height: 230px;
+	}
+	.pmc-kpi-ribbon,
+	.pmc-riba-grid {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+	.pmc-section {
+		padding: 48px 0;
+	}
+	.pmc-scope-tabs {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+	.pmc-scope-btn {
+		width: 100%;
+		text-align: center;
+	}
+	.pmc-audit-card img {
+		height: 190px;
+	}
+	.pmc-cta-section {
+		padding-bottom: 48px;
+	}
+	.pmc-cta-band {
+		padding: 26px 20px;
+		border-radius: 12px;
+	}
+	.pmc-footer {
+		padding: 24px 0;
+		text-align: center;
+	}
+	.pmc-footer-links {
+		justify-content: center;
+	}
+}
