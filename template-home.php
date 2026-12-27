@@ -12,10 +12,12 @@ $pulse    = vpdl_pmc_pulse_urls();
 $img_base = get_stylesheet_directory_uri() . '/assets/img/';
 $logo_url = $img_base . 'logo.png';
 
+$top_banner_text = 'Serving Homeowners, Landlords & Developers All Over the UK';
+
 $kpis = array(
-	array( 'val' => 'RIBA 0–6', 'label' => 'Stage Governance' ),
-	array( 'val' => '100%', 'label' => 'Digital Hold-Point Logs' ),
-	array( 'val' => 'No VAT', 'label' => 'Transparent Fixed Pricing' ),
+	array( 'val' => 'RIBA 0–6', 'label' => 'Stage Guidance' ),
+	array( 'val' => 'Digital', 'label' => 'Hold-Point Site Logs' ),
+	array( 'val' => 'UK-Wide', 'label' => 'All Over the UK' ),
 	array( 'val' => 'Pulse', 'label' => 'Live Estimate Downloads' ),
 );
 
@@ -27,13 +29,14 @@ $scopes = array(
 );
 
 $riba_steps = array(
-	array( 'STAGE 0–2', 'Brief & Tender Scope', 'Align drawings, contractor quotes, programme milestones, and risk register.' ),
-	array( 'STAGE 3–4', 'Pre-Construction Setup', 'Verify technical packs, RFIs, procurement schedules, and inspection dates.' ),
-	array( 'STAGE 5', 'Site Control & Audits', 'Monitor works on-site against approved planning and structural packages.' ),
-	array( 'STAGE 6', 'Handover in Pulse', 'Close snags, certify completion, and download estimates & reports in Pulse.' ),
+	array( 'STAGE 0–2', 'Brief & Tender Scope', 'Align your drawings, builder quotes, timeline milestones, and key project risks.' ),
+	array( 'STAGE 3–4', 'Pre-Construction Setup', 'Review technical packs, resolve early queries, and organise procurement and site visits.' ),
+	array( 'STAGE 5', 'Site Control & Audits', 'Check work on-site against your approved planning and structural drawings.' ),
+	array( 'STAGE 6', 'Handover in Pulse', 'Close out snags, sign off completion, and download your estimates and reports in Pulse.' ),
 );
 
 $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pulse['estimate'] );
+$whatsapp_expert_url  = add_query_arg( 'text', rawurlencode( 'Hi VPDL, I would like to speak to an expert about project management and site control.' ), $brand['whatsapp'] );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -47,9 +50,9 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 
 	<div class="pmc-topbar">
 		<div class="pmc-wrap pmc-topbar-inner">
-			<span><?php echo esc_html( $brand['host'] ); ?> · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span><?php echo esc_html( $top_banner_text ); ?></span>
 			<span>
-				<a href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
+				<a href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp: <?php echo esc_html( $brand['phone'] ); ?></a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
@@ -62,14 +65,14 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Logo">
+					<img src="<?php echo esc_url( $logo_url ); ?>" alt="VPDL Project Management Logo">
 				<?php endif; ?>
 				<span class="pmc-brand-tag"><?php echo esc_html( $brand['code'] ); ?></span>
 			</a>
 			<div class="pmc-actions">
-				<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
+				<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
 				<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $pulse['contact'] ); ?>">Contact Us</a>
-				<a class="pmc-btn pmc-btn-primary" id="pmcHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
+				<a class="pmc-btn pmc-btn-primary" id="pmcHeaderEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 			</div>
 		</div>
 	</header>
@@ -80,17 +83,17 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 			<div class="pmc-wrap">
 				<div class="pmc-hero-grid">
 					<div>
-						<span class="pmc-kicker">Project Management &amp; Control · <?php echo esc_html( $brand['vat_note'] ); ?></span>
-						<h1>Structured <span>delivery control</span> from tender to handover.</h1>
-						<p class="pmc-lead">Independent tender vetting, programme governance, hold-point site audits, and cost control across residential and commercial UK projects — connected to Pulse.</p>
+						<span class="pmc-kicker">Project Management &amp; Control · All Over the UK</span>
+						<h1>Clear <span>delivery control</span> from tender to handover.</h1>
+						<p class="pmc-lead">Independent tender reviews, programme planning, site hold-point checks, and cost tracking for residential and commercial projects across the UK, all connected to Pulse.</p>
 						<div class="pmc-actions">
-							<a class="pmc-btn pmc-btn-primary" href="<?php echo esc_url( $pulse['expert'] ); ?>">Speak to Expert</a>
-							<a class="pmc-btn pmc-btn-dark" id="pmcHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Estimate in 60s</a>
-							<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+							<a class="pmc-btn pmc-btn-primary" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">Speak to an Expert</a>
+							<a class="pmc-btn pmc-btn-dark" id="pmcHeroEstimateBtn" href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
+							<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 						</div>
 					</div>
 					<div class="pmc-hero-media">
-						<img src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="VPDL Project Management and Site Control">
+						<img src="<?php echo esc_url( $img_base . '11.jpg' ); ?>" alt="VPDL UK Construction Project Management and Site Control">
 					</div>
 				</div>
 
@@ -110,7 +113,7 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 			<div class="pmc-wrap">
 				<div class="pmc-section-head">
 					<h2>Select Your Management Scope</h2>
-					<p>Choose your governance package below to start a 60-second estimate inside Pulse.</p>
+					<p>Choose the support you need below to create your budget estimate inside Pulse.</p>
 				</div>
 
 				<div class="pmc-scope-tabs" role="group" aria-label="PMC scope selector">
@@ -136,20 +139,20 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 				</div>
 
 				<div class="pmc-audit-grid">
-					<a class="pmc-audit-card" href="<?php echo esc_url( $pulse['estimate'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '3.jpg' ); ?>" alt="Site Coordination and Programme Review">
+					<a class="pmc-audit-card" href="<?php echo esc_url( $default_estimate_url ); ?>">
+						<img src="<?php echo esc_url( $img_base . '3.jpg' ); ?>" alt="UK Site Coordination and Programme Review">
 						<div class="pmc-audit-body">
 							<small>Tender &amp; Programme Control</small>
-							<h4>Contractor Quote &amp; Schedule Vetting</h4>
-							<p>Open a 60-second estimate via Pulse login to protect your build budget and timeline.</p>
+							<h4>Contractor Quote &amp; Schedule Checks</h4>
+							<p>Create your budget estimate to help keep your build costs and schedule on track.</p>
 						</div>
 					</a>
 					<a class="pmc-audit-card" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">
-						<img src="<?php echo esc_url( $img_base . '6.jpg' ); ?>" alt="Completed Extension Handover">
+						<img src="<?php echo esc_url( $img_base . '6.jpg' ); ?>" alt="Completed UK Home Extension Handover">
 						<div class="pmc-audit-body">
-							<small>Pulse Customer Access</small>
-							<h4>Read &amp; Download Estimates</h4>
-							<p>Access your customer dashboard to review milestone reports, variations, and PDF downloads.</p>
+							<small>Project Concept Designs</small>
+							<h4>View Reports &amp; Concept Designs</h4>
+							<p>Open your Pulse account to review milestone updates, cost variations, and downloadable PDF reports.</p>
 						</div>
 					</a>
 				</div>
@@ -161,13 +164,13 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 			<div class="pmc-wrap">
 				<div class="pmc-cta-band">
 					<div>
-						<span class="pmc-kicker pmc-kicker-light">Pulse Customer Portal</span>
+						<span class="pmc-kicker pmc-kicker-light">Start Your Project</span>
 						<h2>Manage your build &amp; download estimates.</h2>
-						<p>Log in to Pulse for live tracking and PDF downloads, or contact <?php echo esc_html( $brand['email'] ); ?> / WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
+						<p>Get started online below, or reach our team at <?php echo esc_html( $brand['email'] ); ?> and WhatsApp <?php echo esc_html( $brand['phone'] ); ?>.</p>
 					</div>
 					<div class="pmc-actions">
-						<a class="pmc-btn pmc-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard ↗</a>
-						<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $brand['whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
+						<a class="pmc-btn pmc-btn-primary" href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs ↗</a>
+						<a class="pmc-btn pmc-btn-ghost" href="<?php echo esc_url( $whatsapp_expert_url ); ?>" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
 					</div>
 				</div>
 			</div>
@@ -176,11 +179,11 @@ $default_estimate_url = add_query_arg( 'scope', rawurlencode( $scopes[0] ), $pul
 
 	<footer class="pmc-footer">
 		<div class="pmc-wrap pmc-topbar-inner">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · <?php echo esc_html( $brand['vat_note'] ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> VPDL · <?php echo esc_html( $brand['host'] ); ?> · Registered in England · All Over the UK</span>
 			<span class="pmc-footer-links">
-				<a href="<?php echo esc_url( $brand['main_site'] ); ?>">Main Site</a>
+				<a href="<?php echo esc_url( $default_estimate_url ); ?>">Create Your Budget Estimate</a>
 				·
-				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Go to Dashboard</a>
+				<a href="<?php echo esc_url( $pulse['dashboard'] ); ?>">Create Your Project Concept Designs</a>
 				·
 				<a href="mailto:<?php echo esc_attr( $brand['email'] ); ?>"><?php echo esc_html( $brand['email'] ); ?></a>
 			</span>
